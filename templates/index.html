@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}weatherinfo{% endblock title %}
+
+{% block content %}
+<form action="" method="post">
+    <label for="city">city:</label>
+    <input type="text" name="city"> <br><br>
+    <input type="submit" value="OK">
+</form>
+{% if res %}
+<p>temp= {{ res.main.temp }}°</p>
+<p>pressure= {{ res.main.pressure }}</p>
+<p>humidity= {{ res.main.humidity }}</p>
+<p>city= {{ res.name }}</p>
+<p>date= {{ date }}</p>
+<p>description= {{ res.weather.0.description }}</p>
+<img alt="" src="https://openweathermap.org/img/wn/{{res.weather.0.icon}}@4x.png">
+{% endif %}
+
+
+{% if error %}
+{{error}}
+{% endif %}
+{% endblock content %}
+
